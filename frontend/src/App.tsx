@@ -222,7 +222,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-emerald-500 selection:text-slate-950 ${
+      className={`flex flex-col bg-[#f8faf9] text-slate-800 font-sans selection:bg-emerald-200 selection:text-emerald-950 ${
         activeTab === 'satellite' ? 'h-screen max-h-screen overflow-hidden' : 'min-h-screen'
       }`}
     >
@@ -245,7 +245,7 @@ export const App: React.FC = () => {
 
       {/* Error Alert */}
       {error && (
-        <div className="bg-rose-500/15 border-b border-rose-500/30 px-6 py-2 text-rose-300 text-xs flex items-center justify-between">
+        <div className="bg-rose-50 border-b border-rose-200 px-6 py-2 text-rose-700 text-xs flex items-center justify-between">
           <span>{error}</span>
           <button onClick={() => window.location.reload()} className="underline font-semibold ml-4">
             Reload
@@ -278,8 +278,8 @@ export const App: React.FC = () => {
 
         {/* Completion Toast Notification */}
         {completionNotice && (
-          <div className="fixed top-20 right-6 z-[2000] bg-emerald-950/95 border border-emerald-500/50 rounded-2xl px-5 py-3 shadow-2xl flex items-center gap-3 text-sm text-emerald-200 animate-in fade-in slide-in-from-top-4 duration-300 backdrop-blur-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+          <div className="fixed top-20 right-6 z-[2000] bg-white border border-emerald-300 rounded-2xl px-5 py-3 shadow-xl flex items-center gap-3 text-sm text-emerald-800 animate-in fade-in slide-in-from-top-4 duration-300">
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
             <span className="font-semibold">{completionNotice}</span>
           </div>
         )}
@@ -345,12 +345,12 @@ export const App: React.FC = () => {
             <div className="space-y-6 animate-in fade-in duration-300 ease-out">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Left: Baseline Canvas */}
-                <div className="flex flex-col bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-xl">
-                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
-                    <span className="font-bold text-white text-xs uppercase tracking-wider">
+                <div className="flex flex-col bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                    <span className="font-bold text-slate-800 text-xs uppercase tracking-wider">
                       Naive Baseline ({finalResult?.baseline.chosen_species_common || standaloneBaseline?.chosen_species_common || 'Monoculture'})
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">
+                    <span className="text-[11px] font-mono text-slate-500">
                       Trees: {finalResult?.baseline.trees_planted || standaloneBaseline?.trees_planted || '0'}
                     </span>
                   </div>
@@ -367,13 +367,13 @@ export const App: React.FC = () => {
                 </div>
 
                 {/* Right: Optimized Layout Canvas */}
-                <div className="flex flex-col bg-slate-900/80 border border-emerald-500/40 rounded-2xl p-4 shadow-xl shadow-emerald-500/5">
-                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
-                    <span className="font-bold text-emerald-400 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <div className="flex flex-col bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                    <span className="font-bold text-emerald-700 text-xs uppercase tracking-wider flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500" />
                       Optimal Layout
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-400 font-bold">
+                    <span className="text-[11px] font-mono text-emerald-700 font-bold">
                       Trees: {finalResult?.metrics.trees_planted || '0'} (+
                       {finalResult?.comparison.carbon_increase_pct || 0}% vs Naive)
                     </span>

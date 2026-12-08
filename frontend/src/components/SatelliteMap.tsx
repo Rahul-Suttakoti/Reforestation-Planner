@@ -323,7 +323,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
       circle.bindTooltip(
         `<strong>${tree.common_name}</strong><br/><em>${tree.species_name}</em><br/>Canopy: ${tree.canopy_radius_m}m | Carbon: ${tree.carbon_kg_per_year}kg/yr`,
-        { direction: 'top', className: 'text-xs bg-slate-900 border border-slate-700 text-white rounded p-1' }
+        { direction: 'top', className: 'text-xs bg-white border border-slate-200 text-slate-800 rounded p-1 shadow-md' }
       );
 
       circle.on('click', () => {
@@ -434,9 +434,9 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full min-h-0 bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+    <div className="flex flex-col h-full min-h-0 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
       {/* Search Header Bar */}
-      <div className="px-3.5 py-2.5 border-b border-slate-800 bg-slate-950/90 space-y-2 flex-shrink-0">
+      <div className="px-3.5 py-2.5 border-b border-slate-200 bg-white space-y-2 flex-shrink-0">
         {/* Main Search Row */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[280px]">
@@ -452,71 +452,71 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                       handleQueryChange(searchQuery);
                     }
                   }}
-                  className="w-full bg-slate-900 border border-emerald-500/40 rounded-xl pl-9 pr-9 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 shadow-inner"
+                  className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-9 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-100"
                 />
-                <Search className="w-4 h-4 text-emerald-400 absolute left-3 top-2.5" />
+                <Search className="w-4 h-4 text-emerald-600 absolute left-3 top-2.5" />
                 {isSearching && (
-                  <Loader2 className="w-4 h-4 text-emerald-400 animate-spin absolute right-3 top-2.5" />
+                  <Loader2 className="w-4 h-4 text-orange-500 animate-spin absolute right-3 top-2.5" />
                 )}
               </div>
             </form>
 
             {/* Recommendations Dropdown */}
             {searchResults.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 z-[1100] bg-slate-950/98 backdrop-blur-xl border border-emerald-500/40 rounded-xl shadow-2xl overflow-hidden text-xs divide-y divide-slate-800/80 animate-in fade-in slide-in-from-top-2 duration-150 max-h-80 overflow-y-auto">
-                <div className="px-3 py-1.5 bg-slate-900/95 text-[10px] font-semibold text-emerald-400 uppercase tracking-wider flex items-center justify-between sticky top-0 z-10 backdrop-blur-md">
+              <div className="absolute left-0 right-0 top-full mt-1.5 z-[1100] bg-white backdrop-blur-xl border border-slate-200 rounded-xl shadow-xl overflow-hidden text-xs divide-y divide-slate-100 animate-in fade-in slide-in-from-top-2 duration-150 max-h-80 overflow-y-auto">
+                <div className="px-3 py-1.5 bg-slate-50 text-[10px] font-semibold text-emerald-700 uppercase tracking-wider flex items-center justify-between sticky top-0 z-10 border-b border-slate-100">
                   <span>Recommended Locations, Streets & Transit</span>
-                  <span className="text-slate-500 font-normal">Click any place to plot</span>
+                  <span className="text-slate-400 font-normal">Click any place to plot</span>
                 </div>
                 {searchResults.map((res, i) => {
                   const cat = res.category || 'Place';
-                  let icon = <MapPin className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                  let badgeStyle = "bg-slate-900 text-slate-300 border-slate-700";
+                  let icon = <MapPin className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                  let badgeStyle = "bg-slate-100 text-slate-600 border-slate-200";
 
                   if (cat.includes('Metro') || cat.includes('Station') || cat.includes('Transit')) {
-                    icon = <Train className="w-3.5 h-3.5 text-indigo-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-indigo-950/80 text-indigo-300 border-indigo-500/40";
+                    icon = <Train className="w-3.5 h-3.5 text-orange-500 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-orange-50 text-orange-700 border-orange-200";
                   } else if (cat.includes('Street') || cat.includes('Road')) {
-                    icon = <Route className="w-3.5 h-3.5 text-teal-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-teal-950/80 text-teal-300 border-teal-500/40";
+                    icon = <Route className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
                   } else if (cat.includes('Building')) {
-                    icon = <Building2 className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-amber-950/80 text-amber-300 border-amber-500/40";
+                    icon = <Building2 className="w-3.5 h-3.5 text-orange-500 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-orange-50 text-orange-700 border-orange-200";
                   } else if (cat === 'City') {
-                    icon = <Building className="w-3.5 h-3.5 text-purple-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-purple-950/70 text-purple-300 border-purple-500/30";
+                    icon = <Building className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
                   } else if (cat === 'Village' || cat === 'Hamlet') {
-                    icon = <Home className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-cyan-950/70 text-cyan-300 border-cyan-500/30";
+                    icon = <Home className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
                   } else if (cat.includes('Forest') || cat.includes('Reserve')) {
-                    icon = <Trees className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-emerald-950/70 text-emerald-300 border-emerald-500/30";
+                    icon = <Trees className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
                   } else if (cat.includes('Landmark') || cat.includes('POI')) {
-                    icon = <Compass className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-amber-950/70 text-amber-300 border-amber-500/30";
+                    icon = <Compass className="w-3.5 h-3.5 text-orange-500 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-orange-50 text-orange-700 border-orange-200";
                   } else if (cat === 'Town') {
-                    icon = <Building className="w-3.5 h-3.5 text-amber-300 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-amber-950/70 text-amber-300 border-amber-500/30";
+                    icon = <Building className="w-3.5 h-3.5 text-orange-500 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-orange-50 text-orange-700 border-orange-200";
                   } else if (cat === 'Locality' || cat === 'District') {
-                    icon = <MapPin className="w-3.5 h-3.5 text-sky-400 flex-shrink-0 group-hover:scale-110 transition-transform" />;
-                    badgeStyle = "bg-sky-950/70 text-sky-300 border-sky-500/30";
+                    icon = <MapPin className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 group-hover:scale-110 transition-transform" />;
+                    badgeStyle = "bg-emerald-50 text-emerald-700 border-emerald-200";
                   }
 
                   return (
                     <div
                       key={i}
                       onClick={() => handleSelectSearchResult(res)}
-                      className="p-2.5 hover:bg-emerald-500/10 hover:border-l-2 hover:border-l-emerald-400 cursor-pointer text-slate-200 transition-all flex items-center justify-between gap-3 group"
+                      className="p-2.5 hover:bg-emerald-50/70 hover:border-l-2 hover:border-l-emerald-500 cursor-pointer text-slate-700 transition-all flex items-center justify-between gap-3 group"
                     >
                       <div className="flex items-center gap-2.5 truncate">
                         {icon}
                         <div className="truncate">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-bold text-white text-xs group-hover:text-emerald-300">
+                            <span className="font-bold text-slate-900 text-xs group-hover:text-emerald-700">
                               {res.name}
                             </span>
                             {res.near && (
-                              <span className="text-[11px] font-normal text-emerald-300/95 italic">
+                              <span className="text-[11px] font-normal text-emerald-600 italic">
                                 (near {res.near})
                               </span>
                             )}
@@ -526,15 +526,15 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                               {cat}
                             </span>
                           </div>
-                          <div className="text-[11px] text-slate-400 truncate flex items-center gap-1">
+                          <div className="text-[11px] text-slate-500 truncate flex items-center gap-1">
                             {res.near && (
-                              <span className="text-teal-400 font-medium">near {res.near} &bull;</span>
+                              <span className="text-emerald-600 font-medium">near {res.near} &bull;</span>
                             )}
                             <span>{res.region ? `${res.region}, ${res.country}` : res.country || res.display_name}</span>
                           </div>
                         </div>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-mono bg-slate-900 px-2 py-0.5 rounded border border-slate-800 whitespace-nowrap group-hover:text-emerald-400 group-hover:border-emerald-500/30 flex-shrink-0">
+                      <span className="text-[10px] text-slate-500 font-mono bg-slate-50 px-2 py-0.5 rounded border border-slate-200 whitespace-nowrap group-hover:text-emerald-700 group-hover:border-emerald-300 flex-shrink-0">
                         {res.lat.toFixed(3)}, {res.lon.toFixed(3)}
                       </span>
                     </div>
@@ -552,7 +552,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
               placeholder="Lat"
               value={customLat}
               onChange={(e) => setCustomLat(e.target.value)}
-              className="w-20 bg-slate-900 border border-slate-700/80 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+              className="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-900 font-mono text-xs focus:outline-none focus:border-emerald-500"
             />
             <input
               type="number"
@@ -560,7 +560,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
               placeholder="Lon"
               value={customLon}
               onChange={(e) => setCustomLon(e.target.value)}
-              className="w-20 bg-slate-900 border border-slate-700/80 rounded-lg px-2 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-emerald-500"
+              className="w-20 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-900 font-mono text-xs focus:outline-none focus:border-emerald-500"
             />
             <button
               onClick={() => {
@@ -578,9 +578,9 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                   }
                 }
               }}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium transition-colors"
+              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-medium transition-colors"
             >
-              <Navigation className="w-3 h-3 text-emerald-400" />
+              <Navigation className="w-3 h-3 text-emerald-600" />
               Go
             </button>
           </div>
@@ -599,23 +599,23 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                     setViewMode('globe');
                   }
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700/80 font-bold text-xs transition-all shadow-inner active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs transition-all shadow-sm active:scale-95"
                 title="Explore 3D World Globe"
               >
-                <Globe className="w-3.5 h-3.5 text-emerald-400" />
+                <Globe className="w-3.5 h-3.5 text-emerald-600" />
                 <span>3D World Globe</span>
               </button>
 
-              <div className="flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 text-xs">
-                <span className="pl-2 pr-1 text-slate-500 hidden sm:inline-flex">
+              <div className="flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5 text-xs">
+                <span className="pl-2 pr-1 text-slate-400 hidden sm:inline-flex">
                   <Layers className="w-3.5 h-3.5" />
                 </span>
                 <button
                   onClick={() => setActiveTileLayer('google')}
                   className={`px-2 py-1 rounded-md font-medium transition-all ${
                     activeTileLayer === 'google'
-                      ? 'bg-emerald-600 text-white font-bold shadow-sm border border-emerald-500/30'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                   title="Google Satellite Hybrid"
                 >
@@ -625,8 +625,8 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                   onClick={() => setActiveTileLayer('esri')}
                   className={`px-2 py-1 rounded-md font-medium transition-all ${
                     activeTileLayer === 'esri'
-                      ? 'bg-emerald-600 text-white font-bold shadow-sm border border-emerald-500/30'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                   title="Esri Natural Terrain"
                 >
@@ -636,8 +636,8 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                   onClick={() => setActiveTileLayer('street')}
                   className={`px-2 py-1 rounded-md font-medium transition-all ${
                     activeTileLayer === 'street'
-                      ? 'bg-emerald-600 text-white font-bold shadow-sm border border-emerald-500/30'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                   title="Street View"
                 >
@@ -649,8 +649,8 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                 onClick={() => setShowTreesOnSatellite((prev) => !prev)}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                   showTreesOnSatellite
-                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
-                    : 'bg-slate-800 text-slate-400 border-slate-700'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-slate-50 text-slate-500 border-slate-200'
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" />
@@ -661,13 +661,13 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
         </div>
 
         {/* Selected Region Info Strip */}
-        <div className="flex flex-wrap items-center justify-between text-xs pt-1 border-t border-slate-800/80 gap-2">
+        <div className="flex flex-wrap items-center justify-between text-xs pt-1.5 border-t border-slate-100 gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <MapPin className="w-4 h-4 text-emerald-400" />
-            <span className="text-slate-400">Target Region:</span>
-            <strong className="text-white text-sm font-semibold">{hasSelectedLand ? (locationName || 'Plot Site') : 'None selected'}</strong>
+            <MapPin className="w-4 h-4 text-orange-500" />
+            <span className="text-slate-500">Target Region:</span>
+            <strong className="text-slate-900 text-sm font-semibold">{hasSelectedLand ? (locationName || 'Plot Site') : 'None selected'}</strong>
             {hasSelectedLand && (
-              <span className="text-[11px] text-slate-400 font-mono">
+              <span className="text-[11px] text-slate-500 font-mono">
                 [Center: {centerLat.toFixed(5)}, {centerLon.toFixed(5)}]
               </span>
             )}
@@ -675,13 +675,13 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
           <div className="flex items-center gap-3">
             {isFetchingEnv ? (
-              <span className="flex items-center gap-1.5 text-amber-400">
+              <span className="flex items-center gap-1.5 text-orange-600 font-medium">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 Fetching live climate...
               </span>
             ) : hasSelectedLand ? (
-              <span className="flex items-center gap-1.5 text-emerald-400 hidden md:inline-flex">
-                <CheckCircle2 className="w-3.5 h-3.5" />
+              <span className="flex items-center gap-1.5 text-emerald-700 font-medium hidden md:inline-flex">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
                 Climate synced ({environment.annual_rainfall_mm}mm, pH {environment.soil_ph})
               </span>
             ) : (
@@ -694,7 +694,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
               (isStreaming ? (
                 <button
                   onClick={onStopLiveStream}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-all shadow-md shadow-rose-600/30 active:scale-95 animate-pulse"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition-all shadow-sm active:scale-95 animate-pulse"
                 >
                   <Square className="w-3.5 h-3.5 fill-white" />
                   <span>Stop Annealing</span>
@@ -703,7 +703,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                 <button
                   disabled={!hasSelectedLand}
                   onClick={onStartLiveStream}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all shadow-md active:scale-95 group bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 shadow-emerald-500/20 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:from-emerald-500 disabled:hover:to-teal-400 disabled:active:scale-100 disabled:shadow-none"
+                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold text-xs transition-all shadow-sm active:scale-95 group bg-orange-500 hover:bg-orange-600 text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-orange-500 disabled:active:scale-100 disabled:shadow-none"
                   title={hasSelectedLand ? 'Run Live Annealing' : 'Select a land to run annealing'}
                 >
                   <Sparkles className="w-3.5 h-3.5 group-hover:rotate-12 transition-transform" />
@@ -715,7 +715,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
       </div>
 
       {/* Main Viewport Container */}
-      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-slate-950">
+      <div className="relative flex-1 min-h-0 w-full overflow-hidden bg-slate-50">
         {/* 2D Satellite Map Container (ALWAYS mounted underneath so Leaflet pre-loads tiles) */}
         <div
           ref={mapContainerRef}
@@ -742,32 +742,32 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
         )}
 
         {/* Floating Telemetry Box (Accessible in both modes) */}
-        <div className="absolute bottom-5 left-5 z-[500] bg-slate-950/95 backdrop-blur-md border border-slate-800/90 rounded-2xl p-3.5 shadow-2xl max-w-xs text-xs space-y-1.5 pointer-events-auto">
-          <div className="flex items-center justify-between text-slate-300 font-medium">
-            <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-              <Info className="w-3.5 h-3.5" /> Regional Telemetry
+        <div className="absolute bottom-5 left-5 z-[500] bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl p-3.5 shadow-lg max-w-xs text-xs space-y-1.5 pointer-events-auto">
+          <div className="flex items-center justify-between text-slate-700 font-medium">
+            <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
+              <Info className="w-3.5 h-3.5 text-emerald-600" /> Regional Telemetry
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-1 text-slate-300">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-1 text-slate-600">
             <div>
               <span className="text-slate-400">Soil pH:</span>{' '}
-              <span className="font-semibold text-white">{hasSelectedLand ? environment.soil_ph : '-'}</span>
+              <span className="font-semibold text-slate-900">{hasSelectedLand ? environment.soil_ph : '-'}</span>
             </div>
             <div>
               <span className="text-slate-400">Rainfall:</span>{' '}
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-slate-900">
                 {hasSelectedLand ? `${environment.annual_rainfall_mm}mm` : '-'}
               </span>
             </div>
             <div>
               <span className="text-slate-400">Sunlight:</span>{' '}
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-slate-900">
                 {hasSelectedLand ? `${environment.sunlight_hours}h/day` : '-'}
               </span>
             </div>
             <div>
               <span className="text-slate-400">Elevation:</span>{' '}
-              <span className="font-semibold text-white">
+              <span className="font-semibold text-slate-900">
                 {hasSelectedLand ? `${environment.elevation_m || 586}m` : '-'}
               </span>
             </div>
@@ -776,17 +776,17 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
 
         {/* Relocate Plot Banner when user clicks anywhere in 2D Satellite map */}
         {clickedCoords && viewMode === 'map' && (
-          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[500] bg-slate-950/95 backdrop-blur-md border border-emerald-500/50 rounded-xl px-4 py-2.5 shadow-2xl flex items-center gap-3 text-xs animate-in slide-in-from-top-3">
-            <Crosshair className="w-4 h-4 text-emerald-400 animate-spin" />
-            <span className="text-slate-200">
+          <div className="absolute top-4 left-1/2 transform -translate-x-1/2 z-[500] bg-white/95 backdrop-blur-md border border-emerald-300 rounded-xl px-4 py-2.5 shadow-xl flex items-center gap-3 text-xs animate-in slide-in-from-top-3">
+            <Crosshair className="w-4 h-4 text-emerald-600 animate-spin" />
+            <span className="text-slate-700">
               Clicked:{' '}
-              <strong className="text-white font-mono">
+              <strong className="text-slate-900 font-mono">
                 {clickedCoords.lat}, {clickedCoords.lon}
               </strong>
             </span>
             <button
               onClick={() => handleRelocatePlotToCoords(clickedCoords.lat, clickedCoords.lon)}
-              className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition-all shadow-md shadow-emerald-500/20"
+              className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold transition-all shadow-sm"
             >
               Plot in this Region
             </button>
@@ -798,7 +798,7 @@ export const SatelliteMap: React.FC<SatelliteMapProps> = ({
                   clickMarkerRef.current = null;
                 }
               }}
-              className="text-slate-400 hover:text-white text-[11px]"
+              className="text-slate-500 hover:text-slate-800 text-[11px]"
             >
               Cancel
             </button>

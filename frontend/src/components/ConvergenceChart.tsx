@@ -29,7 +29,7 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
     ctx.clearRect(0, 0, w, h);
 
     if (history.length < 2) {
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = '#94a3b8';
       ctx.font = '11px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('Convergence chart streams live as simulated annealing runs...', w / 2, h / 2);
@@ -51,7 +51,7 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
     const maxTemp = Math.max(...temps, 1);
 
     // Draw horizontal grid lines
-    ctx.strokeStyle = '#1e293b';
+    ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let i = 0; i <= 4; i++) {
@@ -67,9 +67,9 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
       padTop + plotH - ((score - minScore) / Math.max(maxScore - minScore, 1e-4)) * plotH;
     const getYTemp = (temp: number) => padTop + plotH - (temp / Math.max(maxTemp, 1e-4)) * plotH;
 
-    // Draw Temperature curve (Amber)
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 1.5;
+    // Draw Temperature curve (Warm Orange)
+    ctx.strokeStyle = '#f97316';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     history.forEach((d, i) => {
       const x = getX(d.iteration);
@@ -79,8 +79,8 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
     });
     ctx.stroke();
 
-    // Draw Score curve (Emerald)
-    ctx.strokeStyle = '#10b981';
+    // Draw Score curve (Fresh Light Green)
+    ctx.strokeStyle = '#16a34a';
     ctx.lineWidth = 2.2;
     ctx.beginPath();
     history.forEach((d, i) => {
@@ -93,12 +93,12 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
 
     // Y Axis Labels
     ctx.font = '10px monospace';
-    ctx.fillStyle = '#10b981';
+    ctx.fillStyle = '#16a34a';
     ctx.textAlign = 'right';
     ctx.fillText(`${maxScore.toFixed(0)}`, padLeft - 6, padTop + 10);
     ctx.fillText(`${minScore.toFixed(0)}`, padLeft - 6, padTop + plotH);
 
-    ctx.fillStyle = '#f59e0b';
+    ctx.fillStyle = '#ea580c';
     ctx.textAlign = 'left';
     ctx.fillText(`${maxTemp.toFixed(1)}°`, padLeft + plotW + 6, padTop + 10);
     ctx.fillText('0°', padLeft + plotW + 6, padTop + plotH);
@@ -112,21 +112,21 @@ export const ConvergenceChart: React.FC<ConvergenceChartProps> = ({
   }, [history, currentIteration, totalIterations]);
 
   return (
-    <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 shadow-xl">
+    <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-emerald-400" />
-          <h3 className="text-xs font-bold text-white uppercase tracking-wider">Annealing Convergence Real-Time</h3>
+          <Activity className="w-4 h-4 text-emerald-600" />
+          <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider">Annealing Convergence Real-Time</h3>
         </div>
 
         {/* Legend */}
         <div className="flex items-center gap-4 text-xs font-mono">
-          <span className="flex items-center gap-1.5 text-emerald-400">
+          <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
             Score: {currentScore.toFixed(1)}
           </span>
-          <span className="flex items-center gap-1.5 text-amber-400">
-            <Flame className="w-3 h-3 text-amber-400" />
+          <span className="flex items-center gap-1.5 text-orange-600 font-semibold">
+            <Flame className="w-3 h-3 text-orange-500" />
             Temp: {temperature.toFixed(2)}
           </span>
         </div>

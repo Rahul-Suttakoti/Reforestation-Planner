@@ -181,33 +181,11 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3.0));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
-    renderer.setClearColor(0x070d0a, 1); // Dark botanical cosmic background
+    renderer.setClearColor(0xf8faf9, 1); // Clean studio white-alabaster background
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
-    // 4. Background Starfield
-    const starCount = 600;
-    const starGeometry = new THREE.BufferGeometry();
-    const starPositions = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount * 3; i += 3) {
-      const radius = 25 + Math.random() * 40;
-      const u = Math.random();
-      const v = Math.random();
-      const theta = u * 2.0 * Math.PI;
-      const phi = Math.acos(2.0 * v - 1.0);
-      starPositions[i] = radius * Math.sin(phi) * Math.cos(theta);
-      starPositions[i + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      starPositions[i + 2] = radius * Math.cos(phi);
-    }
-    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    const starMaterial = new THREE.PointsMaterial({
-      color: 0x94a3b8,
-      size: 0.6,
-      transparent: true,
-      opacity: 0.7,
-    });
-    const stars = new THREE.Points(starGeometry, starMaterial);
-    scene.add(stars);
+    // 4. Soft Ambient Backdrop (clean light studio canvas without dark-mode stars)
 
     // 5. Globe Group (holds earth mesh and markers so they rotate together)
     const globeGroup = new THREE.Group();
@@ -244,14 +222,13 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
     globeGroup.add(earthMesh);
     earthMeshRef.current = earthMesh;
 
-    // 7. Atmosphere Halo Glow (BackSide with AdditiveBlending: sharp surface with soft cosmic rim halo)
-    const atmosphereGeometry = new THREE.SphereGeometry(earthRadius * 1.035, 64, 64);
+    // 7. Atmosphere Halo Glow (Subtle soft mint-sky rim halo suitable for light studio background)
+    const atmosphereGeometry = new THREE.SphereGeometry(earthRadius * 1.03, 64, 64);
     const atmosphereMaterial = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0x6ee7b7,
       transparent: true,
-      opacity: 0.22,
+      opacity: 0.16,
       side: THREE.BackSide,
-      blending: THREE.AdditiveBlending,
     });
     const atmosphereMesh = new THREE.Mesh(atmosphereGeometry, atmosphereMaterial);
     globeGroup.add(atmosphereMesh);
@@ -267,14 +244,14 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
     // Pin stem
     const pinStemGeo = new THREE.CylinderGeometry(0.015, 0.01, 0.22, 16);
     pinStemGeo.translate(0, 0.11, 0);
-    const pinStemMat = new THREE.MeshBasicMaterial({ color: 0x10b981 });
+    const pinStemMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
     const pinStem = new THREE.Mesh(pinStemGeo, pinStemMat);
     markerGroup.add(pinStem);
 
     // Pin head sphere
     const pinHeadGeo = new THREE.SphereGeometry(0.065, 16, 16);
     pinHeadGeo.translate(0, 0.22, 0);
-    const pinHeadMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+    const pinHeadMat = new THREE.MeshBasicMaterial({ color: 0xf97316 });
     const pinHead = new THREE.Mesh(pinHeadGeo, pinHeadMat);
     markerGroup.add(pinHead);
 
@@ -282,7 +259,7 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
     const ringGeo = new THREE.RingGeometry(0.04, 0.09, 32);
     ringGeo.rotateX(-Math.PI / 2);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x10b981,
+      color: 0xf97316,
       side: THREE.DoubleSide,
       transparent: true,
       opacity: 0.8,
@@ -477,7 +454,7 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
   };
 
   return (
-    <div className="relative w-full h-full min-h-0 select-none overflow-hidden bg-slate-950 flex flex-col items-center justify-center">
+    <div className="relative w-full h-full min-h-0 select-none overflow-hidden bg-[#f8faf9] flex flex-col items-center justify-center">
       {/* 3D Canvas Container */}
       <div
         ref={containerRef}
@@ -491,36 +468,36 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
 
       {/* Floating Header Banner inside globe */}
       <div className="absolute top-4 left-4 z-10 flex flex-col gap-1 pointer-events-none">
-        <div className="flex items-center gap-2 bg-slate-900/90 backdrop-blur-md border border-emerald-500/40 px-3 py-1.5 rounded-xl shadow-lg">
-          <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
-          <span className="text-xs font-bold text-white tracking-wide">Single 3D World Globe</span>
-          <span className="text-[10px] bg-emerald-950/80 text-emerald-300 font-mono px-2 py-0.5 rounded border border-emerald-500/30">
+        <div className="flex items-center gap-2 bg-white/95 backdrop-blur-md border border-slate-200 px-3 py-1.5 rounded-xl shadow-sm">
+          <div className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
+          <span className="text-xs font-bold text-slate-900 tracking-wide">Single 3D World Globe</span>
+          <span className="text-[10px] bg-emerald-50 text-emerald-700 font-mono px-2 py-0.5 rounded border border-emerald-200">
             Spherical Earth
           </span>
         </div>
-        <span className="text-[11px] text-slate-400 pl-1 drop-shadow">
+        <span className="text-[11px] text-slate-500 pl-1">
           Drag to spin &bull; Search any street, landmark, or address to zoom into 2D Satellite
         </span>
       </div>
 
       {/* Floating Control Toolbar bottom-right */}
-      <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 bg-slate-900/95 backdrop-blur-md border border-slate-800/90 p-1.5 rounded-2xl shadow-2xl">
+      <div className="absolute bottom-5 right-5 z-20 flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200 p-1.5 rounded-2xl shadow-lg">
         <button
           onClick={handleCenterOnTarget}
-          className="p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition-colors flex items-center gap-1 text-xs"
+          className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors flex items-center gap-1 text-xs"
           title="Center Globe on Selected Region"
         >
-          <Compass className="w-4 h-4 text-emerald-400" />
+          <Compass className="w-4 h-4 text-emerald-600" />
           <span className="hidden sm:inline text-[11px] font-medium">Center Plot</span>
         </button>
 
-        <div className="h-4 w-px bg-slate-800" />
+        <div className="h-4 w-px bg-slate-200" />
 
         <button
           onClick={() => {
             targetCameraDistanceRef.current = Math.max(2.5, targetCameraDistanceRef.current - 0.6);
           }}
-          className="p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+          className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors"
           title="Zoom In"
         >
           <ZoomIn className="w-4 h-4" />
@@ -530,20 +507,20 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
           onClick={() => {
             targetCameraDistanceRef.current = Math.min(8.0, targetCameraDistanceRef.current + 0.6);
           }}
-          className="p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition-colors"
+          className="p-2 rounded-lg hover:bg-slate-100 text-slate-600 hover:text-slate-900 transition-colors"
           title="Zoom Out"
         >
           <ZoomOut className="w-4 h-4" />
         </button>
 
-        <div className="h-4 w-px bg-slate-800" />
+        <div className="h-4 w-px bg-slate-200" />
 
         <button
           onClick={() => setAutoRotate((prev) => !prev)}
           className={`p-2 rounded-lg transition-colors flex items-center gap-1 text-xs ${
             autoRotate
-              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
-              : 'hover:bg-slate-800 text-slate-300 hover:text-white'
+              ? 'bg-orange-50 text-orange-600 border border-orange-200'
+              : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
           }`}
           title="Toggle Auto-Rotation"
         >
@@ -554,21 +531,21 @@ export const WorldGlobe: React.FC<WorldGlobeProps> = ({
 
       {/* Live Hover Coordinates indicator */}
       {hoveredCoords && !isDiving && (
-        <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-20 bg-slate-900/95 backdrop-blur-md border border-slate-700/80 px-3.5 py-1.5 rounded-full text-[11px] font-mono text-slate-300 pointer-events-none shadow-lg">
+        <div className="absolute bottom-5 left-1/2 transform -translate-x-1/2 z-20 bg-white/95 backdrop-blur-md border border-slate-200 px-3.5 py-1.5 rounded-full text-[11px] font-mono text-slate-700 pointer-events-none shadow-md">
           Lat: {hoveredCoords.lat}° | Lon: {hoveredCoords.lon}° (Click to zoom into satellite)
         </div>
       )}
 
       {/* Cinematic Diving HUD Overlay */}
       {isDiving && (
-        <div className="absolute inset-0 z-40 bg-slate-950/40 backdrop-blur-[1.5px] flex items-center justify-center animate-in fade-in duration-200 pointer-events-none">
-          <div className="bg-slate-950/95 border border-emerald-500/60 rounded-2xl px-6 py-4 shadow-2xl flex items-center gap-3.5 text-white">
-            <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400 animate-pulse">
+        <div className="absolute inset-0 z-40 bg-white/40 backdrop-blur-[1.5px] flex items-center justify-center animate-in fade-in duration-200 pointer-events-none">
+          <div className="bg-white border border-emerald-200 rounded-2xl px-6 py-4 shadow-2xl flex items-center gap-3.5 text-slate-900">
+            <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600 animate-pulse">
               <Satellite className="w-6 h-6 animate-spin" />
             </div>
             <div>
-              <div className="font-bold text-sm text-emerald-300">Diving into Plot...</div>
-              <div className="text-[11px] text-slate-300">Zooming in & converting to 2D Satellite View</div>
+              <div className="font-bold text-sm text-emerald-700">Diving into Plot...</div>
+              <div className="text-[11px] text-slate-500">Zooming in & converting to 2D Satellite View</div>
             </div>
           </div>
         </div>

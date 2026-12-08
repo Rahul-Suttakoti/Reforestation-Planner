@@ -72,8 +72,8 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
     // Clear
     ctx.clearRect(0, 0, width, height);
 
-    // Background - rich dark peat soil
-    ctx.fillStyle = '#08100b';
+    // Background - clean crisp light canvas
+    ctx.fillStyle = '#f8faf9';
     ctx.fillRect(0, 0, width, height);
 
     // Calculate scaling to fit plot inside canvas with padding
@@ -87,8 +87,8 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
     const originX = (width - plotWidthM * scale) / 2;
     const originY = (height - plotHeightM * scale) / 2;
 
-    // Draw Plot Boundary - dark loamy planting bed
-    ctx.fillStyle = '#0d1b13';
+    // Draw Plot Boundary - crisp bright botanical bed
+    ctx.fillStyle = '#f2fbf5';
     ctx.fillRect(originX, originY, plotWidthM * scale, plotHeightM * scale);
 
     const cols = Math.floor(plotWidthM / cellSizeM);
@@ -96,7 +96,7 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
 
     // Draw Grid Lines (cell size) only if explicitly enabled
     if (showGrid) {
-      ctx.strokeStyle = '#173022';
+      ctx.strokeStyle = '#dcfce7';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let c = 0; c <= cols; c++) {
@@ -113,12 +113,12 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
     }
 
     // Plot Border
-    ctx.strokeStyle = '#284d38';
+    ctx.strokeStyle = '#86efac';
     ctx.lineWidth = 2;
     ctx.strokeRect(originX, originY, plotWidthM * scale, plotHeightM * scale);
 
     // Metric Dimension Labels
-    ctx.fillStyle = '#7da08b';
+    ctx.fillStyle = '#64748b';
     ctx.font = '10px monospace';
     ctx.fillText('0m', originX - 10, originY + plotHeightM * scale + 15);
     ctx.fillText(`${plotWidthM}m`, originX + plotWidthM * scale - 15, originY + plotHeightM * scale + 15);
@@ -128,9 +128,9 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
     if (recentMoveRow !== undefined && recentMoveCol !== undefined && isStreaming) {
       const cellX = originX + recentMoveCol * cellSizeM * scale;
       const cellY = originY + (rows - 1 - recentMoveRow) * cellSizeM * scale;
-      ctx.fillStyle = 'rgba(234, 179, 8, 0.35)';
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
       ctx.fillRect(cellX, cellY, cellSizeM * scale, cellSizeM * scale);
-      ctx.strokeStyle = '#eab308';
+      ctx.strokeStyle = '#f97316';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(cellX, cellY, cellSizeM * scale, cellSizeM * scale);
     }
@@ -163,7 +163,7 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
       // Canopy circle gradient
       const grad = ctx.createRadialGradient(cx, cy, radiusPx * 0.1, cx, cy, radiusPx);
       grad.addColorStop(0, tree.color || '#10b981');
-      grad.addColorStop(1, `${tree.color}88` || '#10b98188');
+      grad.addColorStop(1, `${tree.color}aa` || '#10b981aa');
 
       ctx.beginPath();
       ctx.arc(cx, cy, Math.max(radiusPx, 3), 0, Math.PI * 2);
@@ -171,16 +171,16 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
       ctx.fill();
 
       // Canopy Edge Outline
-      ctx.strokeStyle = hoveredTree?.id === tree.id ? '#ffffff' : 'rgba(0,0,0,0.4)';
+      ctx.strokeStyle = hoveredTree?.id === tree.id ? '#ea580c' : 'rgba(15, 23, 42, 0.28)';
       ctx.lineWidth = hoveredTree?.id === tree.id ? 2.5 : 1;
       ctx.stroke();
 
       // Tree Trunk Point
       ctx.beginPath();
       ctx.arc(cx, cy, Math.max(scale * 0.4, 2), 0, Math.PI * 2);
-      ctx.fillStyle = '#090d16';
+      ctx.fillStyle = '#1e293b';
       ctx.fill();
-      ctx.strokeStyle = '#f8fafc';
+      ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 0.8;
       ctx.stroke();
     });
@@ -266,17 +266,17 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
   }, [trees]);
 
   return (
-    <div className="flex flex-col h-full bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+    <div className="flex flex-col h-full bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
       {/* Top Canvas Bar */}
-      <div className="px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-950/70">
+      <div className="px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
         <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold text-white">Canopy Layout & Spacing Physics</span>
-          <span className="text-xs text-slate-400 font-mono">
+          <span className="text-sm font-semibold text-slate-900">Canopy Layout & Spacing Physics</span>
+          <span className="text-xs text-slate-500 font-mono">
             {plotWidthM}m &times; {plotHeightM}m (Cell: {cellSizeM}m)
           </span>
           {isStreaming && (
-            <span className="flex items-center gap-1.5 text-xs text-amber-400 font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
+            <span className="flex items-center gap-1.5 text-xs text-orange-600 font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-ping" />
               Live Annealing Updates
             </span>
           )}
@@ -288,8 +288,8 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
             onClick={() => setShowGrid((prev) => !prev)}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
               showGrid
-                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                : 'bg-slate-800 text-slate-400 border-slate-700'
+                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
             }`}
             title="Toggle cell grid lines"
           >
@@ -302,8 +302,8 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
             onClick={() => setShowCollisions((prev) => !prev)}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
               showCollisions && collisions.length > 0
-                ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
-                : 'bg-slate-800 text-slate-400 border-slate-700'
+                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
             }`}
             title="Highlight spacing physics overlaps"
           >
@@ -312,25 +312,25 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
           </button>
 
           {/* Zoom controls */}
-          <div className="flex items-center bg-slate-800 border border-slate-700 rounded-md p-0.5">
+          <div className="flex items-center bg-white border border-slate-200 rounded-md p-0.5">
             <button
               onClick={() => setZoom((z) => Math.max(0.5, z - 0.15))}
-              className="p-1 text-slate-300 hover:text-white hover:bg-slate-700 rounded"
+              className="p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded"
               title="Zoom Out"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[11px] font-mono px-2 text-slate-300">{(zoom * 100).toFixed(0)}%</span>
+            <span className="text-[11px] font-mono px-2 text-slate-700">{(zoom * 100).toFixed(0)}%</span>
             <button
               onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))}
-              className="p-1 text-slate-300 hover:text-white hover:bg-slate-700 rounded"
+              className="p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded"
               title="Zoom In"
             >
               <ZoomIn className="w-3.5 h-3.5" />
             </button>
             <button
               onClick={() => setZoom(1.0)}
-              className="p-1 text-slate-300 hover:text-white hover:bg-slate-700 rounded border-l border-slate-700 ml-0.5"
+              className="p-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded border-l border-slate-200 ml-0.5"
               title="Reset Zoom"
             >
               <Maximize2 className="w-3.5 h-3.5" />
@@ -352,26 +352,26 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
         {/* Hover Tooltip */}
         {hoveredTree && mousePos && (
           <div
-            className="fixed pointer-events-none z-50 bg-slate-950/95 backdrop-blur-md border border-slate-700 rounded-xl p-3 shadow-2xl text-xs space-y-1 transform -translate-x-1/2 -translate-y-full mb-3"
+            className="fixed pointer-events-none z-50 bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl p-3 shadow-xl text-xs space-y-1 transform -translate-x-1/2 -translate-y-full mb-3"
             style={{ left: mousePos.x, top: mousePos.y - 10 }}
           >
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full" style={{ backgroundColor: hoveredTree.color }} />
-              <span className="font-bold text-white text-sm">{hoveredTree.common_name}</span>
+              <span className="font-bold text-slate-900 text-sm">{hoveredTree.common_name}</span>
             </div>
-            <div className="text-slate-400 italic text-[11px]">{hoveredTree.species_name}</div>
-            <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-1.5 border-t border-slate-800 text-slate-300">
+            <div className="text-slate-500 italic text-[11px]">{hoveredTree.species_name}</div>
+            <div className="grid grid-cols-2 gap-x-3 gap-y-1 pt-1.5 border-t border-slate-100 text-slate-600">
               <div>
-                Canopy Radius: <strong className="text-white">{hoveredTree.canopy_radius_m}m</strong>
+                Canopy Radius: <strong className="text-slate-900">{hoveredTree.canopy_radius_m}m</strong>
               </div>
               <div>
-                Position: <strong className="text-white">({hoveredTree.x}m, {hoveredTree.y}m)</strong>
+                Position: <strong className="text-slate-900">({hoveredTree.x}m, {hoveredTree.y}m)</strong>
               </div>
               <div>
-                Sequestration: <strong className="text-emerald-400">{hoveredTree.carbon_kg_per_year} kg/yr</strong>
+                Sequestration: <strong className="text-emerald-600">{hoveredTree.carbon_kg_per_year} kg/yr</strong>
               </div>
               <div>
-                Suitability: <strong className="text-emerald-400">{(hoveredTree.suitability_score * 100).toFixed(0)}%</strong>
+                Suitability: <strong className="text-orange-600">{(hoveredTree.suitability_score * 100).toFixed(0)}%</strong>
               </div>
             </div>
           </div>
@@ -379,17 +379,17 @@ export const AnnealingCanvas: React.FC<AnnealingCanvasProps> = ({
       </div>
 
       {/* Species Legend Footer - completely separated below the canvas, never overlapping */}
-      <div className="px-4 py-2.5 border-t border-slate-800/90 bg-slate-950/90 shrink-0 flex flex-wrap items-center gap-2 text-xs">
-        <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Species Planted:</span>
+      <div className="px-4 py-2.5 border-t border-slate-200 bg-slate-50/70 shrink-0 flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Species Planted:</span>
         {Object.entries(speciesCounts).map(([name, data]) => (
-          <div key={name} className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900 border border-slate-800">
+          <div key={name} className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white border border-slate-200">
             <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: data.color }} />
-            <span className="text-slate-200">{data.common}:</span>
-            <strong className="text-white font-mono">{data.count}</strong>
+            <span className="text-slate-700">{data.common}:</span>
+            <strong className="text-slate-900 font-mono">{data.count}</strong>
           </div>
         ))}
         {trees.length === 0 && (
-          <span className="text-slate-500 italic">
+          <span className="text-slate-400 italic">
             No trees planted yet. Run annealing or calculate baseline to begin.
           </span>
         )}
